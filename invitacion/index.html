@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis XV años · Elianys Lineth</title>
-<meta name="description" content="Celebra los XV años de Elianys Lineth el 10 de abril de 2027 a las 7:00 p. m. en Salón Chorcha.">
+<meta name="description" content="Celebra los XV años de Elianys Lineth el 10 de abril de 2027 a las 7:00 p. m. en Centro de eventos Coopeve · Salón Chorcha.">
 <meta property="og:title" content="Mis XV años · Elianys Lineth">
-<meta property="og:description" content="Sábado 10 de abril de 2027 · 7:00 p. m. · Salón Chorcha">
+<meta property="og:description" content="Sábado 10 de abril de 2027 · 7:00 p. m. · Centro de eventos Coopeve · Salón Chorcha">
 <meta property="og:type" content="website">
 <base href="https://jadeinkinvitacionesdigitales-source.github.io/Elianys-Lineth/">
 <link rel="canonical" href="https://jadeinkinvitacionesdigitales-source.github.io/Elianys-Lineth/invitacion/">
@@ -18,14 +18,14 @@
 <meta property="og:image:alt" content="Mis XV años de Elianys Lineth, con rosas rojas sobre fondo azul.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mis XV años · Elianys Lineth">
-<meta name="twitter:description" content="Sábado 10 de abril de 2027 · 7:00 p. m. · Salón Chorcha">
+<meta name="twitter:description" content="Sábado 10 de abril de 2027 · 7:00 p. m. · Centro de eventos Coopeve · Salón Chorcha">
 <meta name="twitter:image" content="https://jadeinkinvitacionesdigitales-source.github.io/Elianys-Lineth/preview.jpg">
 <script>
 window.INVITACION = {
-  nombre:"Elianys Lineth", anfitriones:"Osiris Checa y Luis Rodríguez",
+  nombre:"Elianys Lineth",
   fechaISO:"2027-04-10T19:00:00-05:00", mes:"Abril", dia:"10",
   diaSemana:"Sábado", anio:"2027", hora:"7:00 p. m.",
-  salon:"Salón Chorcha", direccion:"",
+  salon:"Centro de eventos Coopeve · Salón Chorcha", direccion:"",
   mapa:"https://maps.app.goo.gl/knMvb81oqjeRq53JA?g_st=iw",
   vestimenta:"Semiformal", whatsapp:"50768124563", scriptUrl:""
 };
@@ -422,8 +422,8 @@ body,.pagina,.hero,.mensaje{background:#081629 url(fondo.png) center top/cover}
       <svg class="adorno" viewBox="0 0 220 22"><path d="M0 11h85M135 11h85" stroke="#b08a3e" stroke-width="1"/><path d="M110 2l9 9-9 9-9-9z" fill="none" stroke="#b08a3e"/><circle cx="110" cy="11" r="2.5" fill="#8b0f1a"/></svg>
       <p class="texto rv sube d2">una joven que soñaba con un baile en un castillo encantado, donde una rosa guardaba la magia de un amor verdadero. Hoy ese sueño se hace realidad.</p>
       <p class="texto rv sube d3" style="margin-top:14px">Con la bendición de Dios y sus anfitriones</p>
-      <div class="anfitrion rv zoom d3" data-campo="anfitriones">Osiris Checa y Luis Rodríguez</div>
-      <p class="texto rv sube d4">tienen el honor de invitarte a celebrar sus XV años.</p>
+      <div class="anfitrion rv zoom d3">Osiris Checa<br>Luis Rodríguez</div>
+      <p class="texto rv sube d4">tienen el honor de invitarte a celebrar los XV años de su hija.</p>
     </div>
   </section>
 
@@ -461,7 +461,7 @@ body,.pagina,.hero,.mensaje{background:#081629 url(fondo.png) center top/cover}
   <section class="ubic">
     <div class="mapa-panel">
       <p>Recepción</p>
-      <h2>Salón Chorcha</h2>
+      <h2>Centro de eventos Coopeve<br>Salón Chorcha</h2>
 
       <a class="btn" id="btnMapa" href="https://maps.app.goo.gl/knMvb81oqjeRq53JA?g_st=iw" target="_blank" rel="noopener">Ver ubicación</a>
     </div>
@@ -515,7 +515,7 @@ body,.pagina,.hero,.mensaje{background:#081629 url(fondo.png) center top/cover}
         <label class="cuantos" id="cuantos">¿Cuántas personas asistirán?
           <select name="personas" id="selPersonas"></select>
         </label>
-        <textarea name="mensaje" maxlength="500" rows="2" placeholder="Mensaje para Angelica (opcional)"></textarea>
+        <textarea name="mensaje" maxlength="500" rows="2" placeholder="Mensaje para Elianys (opcional)"></textarea>
         <button class="btn" type="submit"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Confirmar</button>
         <p class="aviso" id="avRsvp"></p>
       </form>
@@ -555,7 +555,8 @@ body,.pagina,.hero,.mensaje{background:#081629 url(fondo.png) center top/cover}
 
   // ---- pase personal (?p=Puestos) ----
   const ps = new URLSearchParams(location.search);
-  const puestos = Math.min(20, parseInt(ps.get("p"),10) || 0);
+  const cupo = ps.get("p") || "";
+  const puestos = /^(?:[1-9]|1[0-9]|20)$/.test(cupo) ? Number(cupo) : 1;
   if(puestos>0){
     q("#pase").classList.add("ver");
     q("#paseTexto").textContent = "Hemos reservado para ti";
@@ -564,9 +565,9 @@ body,.pagina,.hero,.mensaje{background:#081629 url(fondo.png) center top/cover}
 
   // ---- confirmación ----
   const SCRIPT = String(C.scriptUrl||"").trim();
-  const sel = q("#selPersonas"), tope = puestos || 5;
+  const sel = q("#selPersonas"), tope = puestos;
   for(let i=1;i<=tope;i++){ const o=document.createElement("option"); o.value=i; o.textContent=i+(i===1?" persona":" personas"); sel.appendChild(o); }
-  sel.value = tope;
+  sel.value = "1";
   const fR = q("#fRsvp");
   fR.addEventListener("change",()=>{ q("#cuantos").style.display = fR.asiste.value==="si" ? "" : "none"; });
   async function enviar(datos){
@@ -576,7 +577,7 @@ body,.pagina,.hero,.mensaje{background:#081629 url(fondo.png) center top/cover}
   function aviso(el,txt,err){ el.textContent=txt; el.classList.toggle("error",!!err); }
   fR.addEventListener("submit",async e=>{
     e.preventDefault();
-    const d={action:"rsvp",nombre:fR.nombre.value.trim(),asiste:fR.asiste.value,personas:fR.asiste.value==="si"?Number(sel.value):0,puestos:puestos||"",mensaje:fR.mensaje.value.trim()};
+    const d={action:"rsvp",nombre:fR.nombre.value.trim(),asiste:fR.asiste.value,personas:fR.asiste.value==="si"?Number(sel.value):0,puestos,mensaje:fR.mensaje.value.trim()};
     if(!d.nombre) return;
     if(!SCRIPT){ // sin conexión a la hoja: se envía por WhatsApp
       const t = d.asiste==="si" ? "¡Hola! Confirmo mi asistencia a los XV años de "+nombre1+". Soy "+d.nombre+" ("+d.personas+(d.personas===1?" persona":" personas")+")." : "Hola, soy "+d.nombre+". Lamentablemente no podré asistir a los XV de "+nombre1+".";
