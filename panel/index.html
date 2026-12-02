@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Asignar cupos · XV de Elianys</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 16px;min-height:100vh;display:grid;place-items:center;background:#101233;color:#fff1cc;font:17px/1.5 system-ui,sans-serif}main{width:min(100%,440px);padding:24px;border:1px solid #b59054;border-radius:16px;background:#181c44}h1{font:2rem/1.1 Georgia,serif;margin:0 0 10px}p{margin:0 0 18px}label{display:block;margin:12px 0 6px}input,select,button,a{font:inherit}select,input{display:block;width:100%;min-height:46px;padding:8px;border-radius:8px;border:1px solid #b59054;background:#fff5df;color:#211a2a}button{width:100%;min-height:48px;margin-top:14px;border:0;border-radius:24px;background:#f0cf86;color:#231801;font-weight:700;cursor:pointer}a{display:block;color:#ffe1a0;text-align:center;padding:9px}#status{min-height:1.5em;margin:8px 0 0;font-size:.9rem}
+</style>
+</head>
+<body><main>
+<h1>Asignar cupos</h1>
+<p>XV de Elianys Lineth</p>
+<label for="cupos">Cupos para el invitado o la familia</label>
+<select id="cupos"></select>
+<label for="enlace">Enlace de invitación</label>
+<input id="enlace" type="url" readonly>
+<button id="copiar" type="button">Copiar enlace</button>
+<a id="abrir" target="_blank" rel="noopener">Ver invitación</a>
+<p id="status" role="status"></p>
+</main><script>
+const select=document.getElementById("cupos");
+const field=document.getElementById("enlace");
+const link=document.getElementById("abrir");
+const status=document.getElementById("status");
+for(let n=1;n<=20;n++)select.add(new Option(n===1?"1 persona":n+" personas",n));
+function update(){
+ const url=new URL("../invitacion/",location.href);
+ url.searchParams.set("p",select.value);
+ field.value=url.href;
+ link.href=url.href;
+ status.textContent="";
+}
+select.addEventListener("change",update);
+document.getElementById("copiar").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(field.value);status.textContent="Enlace copiado."}
+ catch{field.focus();field.select();status.textContent="Mantén presionado el enlace para copiarlo."}
+});
+update();
+</script></body></html>
