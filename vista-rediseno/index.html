@@ -134,14 +134,29 @@ footer{padding:12px 8px 24px;color:#f7e4bc;font-size:15px}
   background-position:center;
 }
 .pagina>.hero {
-  min-height:146cqw;
-  background-image:linear-gradient(#090e241a,#090e2433),url("vitral-fondo.jpg");
-  background-position:center;
-  background-size:cover;
+  padding:0;
+  min-height:0;
+  aspect-ratio:736 / 1051;
+  background: url("vitral-fondo.jpg") center / cover no-repeat;
 }
+.pagina>.hero::before {content:none}
 .pagina>.hero .interior {
-  background:radial-gradient(#fff6deeb,#e7c991d9);
+  position:absolute;
+  inset:33% 5% auto;
+  width:auto;
+  padding:1.5% 2%;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:radial-gradient(ellipse at center,#080f28b8 0%,#080f2866 52%,transparent 78%);
+  color:#fff4d6;
+  text-shadow:0 1px 4px #060918,0 1px 9px #060918;
 }
+.hero .rosa-marca {display:none}
+.hero .rotulo {font-size:3.15cqw;line-height:1.2}
+.hero .xv {font-size:8.5cqw;color:#ffe19b;margin:0.3cqw 0}
+.hero h1 {font-size:8.8cqw;color:#fff4d6;margin:0.8cqw 0 0.5cqw;line-height:1.1}
+.hero .sub {font-size:3.5cqw;line-height:1.2}
 </style>
 </head>
 <body class="cerrada">
