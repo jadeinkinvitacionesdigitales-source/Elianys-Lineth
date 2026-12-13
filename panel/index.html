@@ -26,7 +26,8 @@ const link=document.getElementById("abrir");
 const status=document.getElementById("status");
 for(let n=1;n<=20;n++)select.add(new Option(n===1?"1 persona":n+" personas",n));
 function update(){
- const url=new URL("../invitacion/",location.href);
+ const url=new URL("../vista-rediseno/",location.href);
+ url.searchParams.set("v","12");
  url.searchParams.set("p",select.value);
  field.value=url.href;
  link.href=url.href;
