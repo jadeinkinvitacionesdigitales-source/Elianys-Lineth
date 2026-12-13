@@ -99,6 +99,26 @@ footer{padding:12px 8px 24px;color:#f7e4bc;font-size:15px}
 #musica{display:none;position:fixed;right:max(12px,calc(50vw - 218px));bottom:12px;z-index:6;min-width:42px;padding:0}
 #musica.ver{display:inline-flex}
 @media(prefers-reduced-motion:reduce){#intro.fuera{transition:none}}
+
+/* Desvanecer los fondos en sus uniones sin cubrir el texto. */
+.pagina>.lamina>img {
+  mask-image: linear-gradient(to bottom,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+}
+.pagina>.hero,.pagina>.enmarcada {
+  position:relative;
+}
+.pagina>.hero::after,.pagina>.enmarcada::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom,#101a34,transparent 24px,transparent calc(100% - 24px),#101a34);
+}
+.pergamino,.hero .interior {position:relative;z-index:1}
+.fecha .f-mes {font-size:5.6cqw;line-height:1}
+.fecha .f-dia {font-size:13.4cqw;line-height:.95}
+.fecha .f-sem {font-size:4.6cqw;line-height:1.1}
+.fecha .f-hora {font-size:5.4cqw;line-height:1.1;font-weight:700;color:#152440}
 </style>
 </head>
 <body class="cerrada">
@@ -146,10 +166,10 @@ footer{padding:12px 8px 24px;color:#f7e4bc;font-size:15px}
 <section class="lamina fecha" aria-label="Fecha, hora y cuenta regresiva">
   <img src="https://jadeinkinvitacionesdigitales-source.github.io/Elianys-Lineth/img/fecha.jpg" alt="">
   <h2 class="capa f-pre rotulo" style="--y:28.7%">Guarda la fecha</h2>
-  <p class="capa f-mes rotulo" style="--y:35%" data-campo="mes">ABRIL</p>
-  <p class="capa f-dia" style="--y:39.5%" data-campo="dia">10</p>
-  <p class="capa f-sem" style="--y:49.3%"><span data-campo="diaSemana">SÁBADO</span> · <span data-campo="anio">2027</span></p>
-  <p class="capa f-hora" style="--y:55.3%" data-campo="hora">7:00 p. m.</p>
+  <p class="capa f-mes rotulo" style="--y:35.6%" data-campo="mes">ABRIL</p>
+  <p class="capa f-dia" style="--y:40%" data-campo="dia">10</p>
+  <p class="capa f-sem" style="--y:48.6%"><span data-campo="diaSemana">SÁBADO</span> · <span data-campo="anio">2027</span></p>
+  <p class="capa f-hora" style="--y:53.6%" data-campo="hora">7:00 p. m.</p>
   <div class="capa contador" style="--y:76%" aria-label="Cuenta regresiva">
     <div><b id="cd-d">00</b><small>Días</small></div>
     <div><b id="cd-h">00</b><small>Horas</small></div>
