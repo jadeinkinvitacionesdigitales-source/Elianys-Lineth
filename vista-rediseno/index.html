@@ -119,13 +119,23 @@ footer{padding:12px 8px 24px;color:#f7e4bc;font-size:15px}
 .fecha .f-dia {font-size:13.4cqw;line-height:.95}
 .fecha .f-sem {font-size:4.6cqw;line-height:1.1}
 .fecha .f-hora {font-size:5.4cqw;line-height:1.1;font-weight:700;color:#152440}
+
+/* El salón enmarca la portada, el relato y las tarjetas de RSVP y regalos. */
+.pagina>.hero,.pagina>.enmarcada {
+  background-image: linear-gradient(#090e2429,#090e244d),url("salon-fondo.webp");
+  background-position:center;
+  background-size:cover;
+}
+.pagina>.hero::after,.pagina>.enmarcada::after {
+  background:linear-gradient(to bottom,#101a34,transparent 27px,transparent calc(100% - 27px),#101a34);
+}
 </style>
 </head>
 <body class="cerrada">
 
 <div id="intro">
   <div class="escena libro" id="libro">
-    <video id="vidPortada" poster="https://jadeinkinvitacionesdigitales-source.github.io/Elianys-Lineth/video/portada.jpg" playsinline webkit-playsinline preload="none"><source src="https://video.wixstatic.com/video/d19531_b75c4032675c4bdca8083b9bad04dceb/720p/mp4/file.mp4" type="video/mp4"><source src="https://jadeinkinvitacionesdigitales-source.github.io/Elianys-Lineth/video/portada.mp4" type="video/mp4"></video>
+    <video id="vidPortada" poster="sobre-poster.jpg" playsinline webkit-playsinline preload="none" src="sobre.mp4"></video>
     <div class="portada-ui">
       <button type="button" class="btn" id="abrir">Abrir invitación</button>
     </div>
